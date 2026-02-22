@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Mark Calculator</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🎓 Student Mark Calculator</h1>
+    <p class="subtitle">Enter subject marks to calculate results</p>
+
+    <!-- Student Info -->
+    <div class="student-info">
+      <input type="text" id="studentName" placeholder="Student Name" />
+      <input type="text" id="rollNumber" placeholder="Roll Number" />
+    </div>
+
+    <!-- Subjects Table -->
+    <div class="subjects-section">
+      <h3>Subject Marks</h3>
+      <p class="note">Maximum marks per subject: 100</p>
+
+      <table id="marksTable">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Marks Obtained</th>
+            <th>Grade</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="subjectRows">
+          <!-- rows added by JS -->
+        </tbody>
+      </table>
+
+      <button class="add-subject-btn" onclick="addSubjectRow()">+ Add Subject</button>
+    </div>
+
+    <!-- Calculate Button -->
+    <button class="calculate-btn" onclick="calculateResult()">Calculate Result</button>
+
+    <!-- Result Card -->
+    <div id="resultCard" class="result-card" style="display:none;">
+      <h2>📋 Result Card</h2>
+
+      <div class="result-info">
+        <div><span>Name:</span> <strong id="resultName"></strong></div>
+        <div><span>Roll No:</span> <strong id="resultRoll"></strong></div>
+      </div>
+
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Marks</th>
+            <th>Out of</th>
+            <th>Grade</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="resultRows"></tbody>
+      </table>
+
+      <div class="final-result">
+        <div class="result-stat">
+          <p>Total Marks</p>
+          <h3 id="totalMarks">0</h3>
+        </div>
+        <div class="result-stat">
+          <p>Percentage</p>
+          <h3 id="percentage">0%</h3>
+        </div>
+        <div class="result-stat">
+          <p>Grade</p>
+          <h3 id="finalGrade">-</h3>
+        </div>
+        <div class="result-stat">
+          <p>Result</p>
+          <h3 id="passOrFail">-</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
